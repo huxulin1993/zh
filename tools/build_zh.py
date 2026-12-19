@@ -7,6 +7,7 @@
     python3 tools/build_zh.py
 """
 import hashlib
+import html
 import json
 import os
 import re
@@ -32,7 +33,9 @@ def css_ver():
 
 
 def esc(s):
-    return (str(s or "").replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;"))
+    """Escape for HTML, unescaping any stray entity first (see the English build)."""
+    s = html.unescape(str(s or "")).replace("\xa0", " ")
+    return s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
 
 
 def head(active, title, desc):
